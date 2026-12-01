@@ -1,12 +1,51 @@
 # 논문 목록. 번호는 빌드할 때 자동으로 매긴다(가장 오래된 논문 = 1).
 # 새 논문은 `python scripts/add_publication.py <DOI>`로 추가한다.
 # 수동 필드: corresponding(교신저자 여부), featured(주요 논문), image(static/ 기준 그림), links{pdf,data,code},
+#           corr_authors(* 표시할 교신저자, authors와 같은 표기), note, source(backup 등 출처),
 #           needs_review(true면 화면에서 숨김), hidden(true면 숨김)
 meta:
-  updated: '2026-11-04'
-  count_visible: 318
-  count_total: 319
+  updated: '2026-12-01'
+  count_visible: 320
+  count_total: 321
 publications:
+- doi: 10.1088/1748-9326/aebe4e
+  title: Greenhouse gas forcing dominates the recent strengthening of North Pacific Meridional Mode influence on ENSO
+  authors:
+  - Zheng, Y.
+  - Chen, S.
+  - Yu, B.
+  - Song, F.
+  - Kug, J.-S.
+  - Wu, R.
+  - Song, L.
+  - Piao, J.
+  - Wang, Z.
+  - Chen, W.
+  journal: Environmental Research Letters
+  year: 2026
+  date: '2026-11-28'
+  volume: '21'
+  issue: '22'
+  pages: '224007'
+  type: article
+  sources:
+  - crossref
+  added: '2026-12-01'
+- doi: 10.34133/olar.0193
+  title: Northward Expansion of the WNPAC Intensifies February ENSO Impacts on East Asia
+  authors:
+  - Lee, J.-H.
+  - Hong, S.-J.
+  - Lee, D.-G.
+  - Kug, J.-S.
+  journal: Ocean-Land-Atmosphere Research
+  year: 2026
+  date: '2026-11-19'
+  pages: olar.0193
+  type: article
+  sources:
+  - crossref
+  added: '2026-12-01'
 - doi: 10.1088/1748-9326/aeba9f
   title: Victoria mode drives the strengthening of tropical Atlantic SST influence on El Niño-Southern oscillation since the mid-20th century
   authors:
