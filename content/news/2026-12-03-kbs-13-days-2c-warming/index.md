@@ -5,6 +5,7 @@ title:
 date: 2026-12-03
 category: media
 link: "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8729080&ref=A"
+cover: cover.jpg
 ---
 KBS News reported that last month's global mean temperature is estimated to have exceeded 2 °C above pre-industrial levels for the first time, staying above it for 13 consecutive days. Prof. Kug commented that, with more CO2 and a much stronger El Niño, warming next year could well exceed 1.7 °C above pre-industrial levels.
 

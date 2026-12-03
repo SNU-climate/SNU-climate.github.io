@@ -5,6 +5,8 @@ title:
 date: 2026-11-27
 category: media
 link: "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8724604&ref=A"
+cover: cover.jpg
+youtube: LWaQnTzRj1c
 ---
 Prof. Kug appeared on KBS1 "Sasageongeon" (Nov 27, 2026) with KBS weather correspondent Kim Se-hyun to discuss the unusually strong El Niño and this winter's weather outlook.
 

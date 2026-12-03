@@ -149,6 +149,15 @@ html[lang="ko"] .ednote-more a { letter-spacing: .02em; }
 .cover-type-k { font: 800 .74rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--band-red); }
 .cover-type-src { font-family: var(--display); font-weight: 900; font-size: clamp(1.9rem, 1rem + 3.2vw, 3.6rem); line-height: 1.04; text-transform: uppercase; overflow-wrap: anywhere; }
 .cover-type-date { font: 600 .8rem var(--sans); letter-spacing: .1em; color: var(--band-muted); }
+/* 그림 없는 논문 슬라이드: 학술지 표지처럼 학술지명 → 제목 → 저자 */
+.cover-img--paper { align-content: stretch; grid-template-rows: auto auto 1fr auto; gap: clamp(8px, 1.4vw, 14px); }
+.cover-paper-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cover-paper-journal { font-family: var(--display); font-weight: 900; font-size: clamp(1.15rem, .8rem + 1.5vw, 2rem); line-height: 1.05; text-transform: uppercase; letter-spacing: .01em;
+  padding-bottom: clamp(8px, 1.2vw, 12px); border-bottom: 1px solid var(--band-muted); overflow-wrap: anywhere; }
+.cover-paper-title { align-self: center; font-family: var(--display); font-weight: 700; font-size: clamp(1rem, .7rem + 1.2vw, 1.65rem); line-height: 1.22;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.cover-paper-authors { font: 500 clamp(.74rem, .68rem + .25vw, .9rem) var(--sans); letter-spacing: .02em; color: var(--band-muted); }
+.cover-paper-authors b { color: var(--band-fg); font-weight: 700; }
 .cover-nav { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 22px; }
 .cover-nav[hidden] { display: none; }
 .cover-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }

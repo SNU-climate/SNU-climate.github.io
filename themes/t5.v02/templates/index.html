@@ -61,7 +61,15 @@
       <article class="cover-story"{% if n > 1 %} aria-roledescription="slide" aria-label="{{ loop.index }} / {{ n }}: {{ strip_tags(q.title) }}"{% endif %}>
         <a class="cover-link" href="{{ page_url('videos') ~ '#v-' ~ v.id if v else doi_url(q) or pub_url(q) }}"{% if not v and q.doi %} target="_blank" rel="noopener"{% endif %}>
           {% if v %}<div class="cover-img"><img src="{{ video_thumb(v) }}" alt=""{% if not loop.first %} loading="lazy"{% endif %}></div>
-          {% else %}<div class="cover-img cover-img--type" aria-hidden="true"><span class="cover-type-k">{{ t('news.category.paper') }}</span><span class="cover-type-src">{{ q.journal }}</span><span class="cover-type-date">{{ fmt_date((q.date or q.year)|string) }}</span></div>{% endif %}
+          {% elif q.image %}<div class="cover-img"><img src="{{ static(q.image) }}" alt=""{% if not loop.first %} loading="lazy"{% endif %}></div>
+          {% else %}{# 그림이 없는 논문: 학술지 표지처럼 학술지명·제목·저자를 넣은 글자 표지 #}
+          {% set fa = (q.authors or [''])[0] %}
+          <div class="cover-img cover-img--type cover-img--paper" aria-hidden="true">
+            <div class="cover-paper-top"><span class="cover-type-k">{{ t('news.category.paper') }}</span><span class="cover-type-date">{{ fmt_date((q.date or q.year)|string) }}</span></div>
+            <span class="cover-paper-journal">{{ q.journal }}</span>
+            <span class="cover-paper-title">{{ rich(q.title) }}</span>
+            <span class="cover-paper-authors">{{ fa }}{% if (q.authors or [])|length > 1 %} <i>et al.</i>{% endif %}{% if q.volume %} · <b>{{ q.volume }}</b>{% if q.issue %}({{ q.issue }}){% endif %}{% endif %}{% if q.pages %}, {{ q.pages }}{% endif %}</span>
+          </div>{% endif %}
           <div class="cover-text">
             <p class="cover-label">{{ x.L('cover') }}</p>
             <div class="kicker"><span class="kicker-cat">{{ t('news.category.paper') }}</span><span>{{ q.journal }}</span>{% if q.date %}<time datetime="{{ q.date }}">{{ fmt_date(q.date) }}</time>{% endif %}</div>
