@@ -190,7 +190,7 @@ first_draft/
 - 요청: 커버 스토리에 논문도 넣되, JIF 상위 10% 학술지 + 1저자가 연구실 사람(교수 포함)인 논문만. 수동으로 넣고 뺄 수 있고 헷갈리지 않게. 논문 추가 때 자동 갱신.
 - 결정: JIF는 유료라 OpenAlex `2yr_mean_citedness`로 근사. "걸친 분야 중 하나에서 상위 10%"는 37/46종이 통과해 너무 후해서 "주 분야에서 상위 10%"로 바꿈(26종). 관리자 검토로 GRL·JGR 3종·Biogeosciences·Frontiers in Marine Science·Atmospheric Research·Ocean-Land-Atmosphere Research·AIES 9종을 `override: false` → 17종. 기존 후보(최근 2년 영상·논문 뉴스)와 합쳐 최신순 8편.
 - 수동 지정은 두 곳: 논문 `cover: true/false`(publications.yaml), 학술지 `override: true/false`(journal_metrics.yaml). 빌드 로그 `[cover]`에 이유 표시.
-- 변경: `scripts/fetch_journal_metrics.py`·`data/journal_metrics.yaml` 추가, `build.py`(`pick_covers`·`cover_reason`), `index.html` 커버 루프, `add_publication.py`(새 학술지 지표 자동), `fetch_publications.py`(`cover`를 수동 필드로 보존, 후보에 커버 대상 표시), `validate.py`(지표 없는 학술지 경고, `cover`·`override` 값 검사), `pubtools.py`(OpenAlex API 키를 저장소 밖 `~/.config/csl_homepage/openalex_api_key`에서 읽음). 그림 없는 논문 슬라이드는 학술지명·제목·1저자 글자 표지. KBS 언론 뉴스 2건에 방송 화면 표지, 사사건건은 썸네일 없이 링크만.
+- 변경: `scripts/fetch_journal_metrics.py`·`data/journal_metrics.yaml` 추가, `build.py`(`pick_covers`·`cover_reason`), `index.html` 커버 루프, `add_publication.py`(새 학술지 지표 자동), `fetch_publications.py`(`cover`를 수동 필드로 보존, 후보에 커버 대상 표시), `validate.py`(지표 없는 학술지 경고, `cover`·`override` 값 검사), `pubtools.py`(OpenAlex API 키를 저장소 밖 `~/.config/csl_homepage/openalex_api_key`에서 읽음). 그림 없는 논문 슬라이드는 학술지명·제목·1저자 글자 표지. KBS 언론 뉴스 2건에 방송 화면 표지.
 - 문서: HANDOVER 8절(매월·매년 7월 지표), 8-1절, CLAUDE.md 1) 새 논문. 월간 점검 예약 프롬프트에 지표 단계 추가.
 - 검증: 빌드·검증 오류 0, 커버 8편 링크·그림 EN/KO 확인, `cover: true/false` 임시 시험 후 되돌림. 서버에 node가 없고 Firefox 캡처가 멈춰 화면은 묶음 HTML(`site/_review/`)로 확인.
 - 커밋: 1c8a231, b8e9501, 8a0e17a.
