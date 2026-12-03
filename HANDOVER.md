@@ -303,6 +303,8 @@ DNS 운영신청은 학외 서버(GitHub Pages)라 **직원만** 제출할 수 �
 | 이 **학술지**를 상위 10%로 보기/안 보기 | `data/journal_metrics.yaml`의 그 학술지 | `override: true` / `override: false` (+ `override_note`에 이유) |
 
 - 2026-12-03 관리자 결정으로 GRL, JGR 3종, Biogeosciences, Frontiers in Marine Science, Atmospheric Research, Ocean-Land-Atmosphere Research, AI for the Earth Systems는 `override: false`(OpenAlex 분야 분류 오차·신생 학술지).
+- **화면 표시**: 논문 슬라이드는 ① 해설 영상이 있으면 영상 썸네일 + "Watch & Read" ② 논문에 `image: research/<파일>`(그림은 `static/research/`)이 있으면 그 그림 ③ 둘 다 없으면 학술지 표지처럼 "NEW PAPER·날짜 / 학술지명 / 제목 / 1저자 et al.·권(호)" 글자 표지. 학술지 원문 그림은 저작권 때문에 자동으로 가져오지 않는다. 대표 그림을 받으면 ②로 넣는다.
+- **뉴스 슬라이드**: 뉴스는 `youtube`가 있거나 `category: paper`일 때만 커버 후보다. 언론 기사에 `cover:` 그림만 넣으면 커버가 아니라 뉴스 목록·홈 뉴스 칸에 그림으로 나온다. `youtube`를 넣으면 표지 그림이 없을 때 유튜브 썸네일이 표지가 되므로, 썸네일이 적절하지 않은 영상(예: 진행자만 나오는 프로그램 공용 그림)은 `youtube` 대신 본문에 링크만 둔다(2026-12-03 KBS 사사건건 사례).
 - **OpenAlex API 키**: `~/.config/csl_homepage/openalex_api_key`(또는 환경변수 `OPENALEX_API_KEY`)에 각자 둔다. **저장소에 넣지 않는다.** 키가 없으면 무료 공용 한도라 전체 재계산이 중간에 막힐 수 있다. 키는 https://openalex.org/settings/api 에서 무료로 받는다.
 
 ## 9. 계정과 권한 — 인수할 때 받을 것
