@@ -1,0 +1,759 @@
+# 학술지 지표(OpenAlex 2yr_mean_citedness, JIF의 무료 근사). scripts/fetch_journal_metrics.py가 만든다.
+# top10: 주 분야(subfields 첫째)에서 상위 10%면 true(자동 판정). 홈 커버 스토리의 high impact 논문 판정에 쓴다.
+# 수동 보정: 학술지 항목에 override: true/false를 쓰면 자동 판정보다 우선한다(스크립트가 지우지 않음).
+# 논문 하나만 넣거나 빼려면 여기 말고 publications.yaml의 그 논문에 cover: true/false를 쓴다.
+journals:
+  Advances in Climate Change Research:
+    openalex_id: S2764744304
+    openalex_name: Advances in Climate Change Research
+    mean_citedness: 5.76
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 19.9
+      journals: 302
+    - subfield: Economics and Econometrics
+      top_pct: 5.9
+      journals: 809
+    - subfield: Atmospheric Science
+      top_pct: 4.4
+      journals: 271
+    top10: false
+    checked: '2026-12-03'
+  Artificial Intelligence for the Earth Systems:
+    openalex_id: S4387282300
+    openalex_name: Artificial Intelligence for the Earth Systems
+    mean_citedness: 6.03
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 4.4
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 18.9
+      journals: 302
+    - subfield: Environmental Engineering
+      top_pct: 20.2
+      journals: 104
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Asia-Pacific Journal of Atmospheric Sciences:
+    openalex_id: S55449769
+    openalex_name: Asia-Pacific Journal of Atmospheric Sciences
+    mean_citedness: 2.55
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 22.1
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 35.8
+      journals: 302
+    - subfield: Oceanography
+      top_pct: 11.2
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Atmosphere:
+    openalex_id: S4210204463
+    openalex_name: Atmosphere
+    mean_citedness: 0.0
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 100.0
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 100.0
+      journals: 302
+    - subfield: Oceanography
+      top_pct: 100.0
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Atmospheric Research:
+    openalex_id: S171488675
+    openalex_name: Atmospheric Research
+    mean_citedness: 5.16
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 7.4
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 20.9
+      journals: 302
+    - subfield: Water Science and Technology
+      top_pct: 6.3
+      journals: 798
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Biogeosciences:
+    openalex_id: S13442111
+    openalex_name: Biogeosciences
+    mean_citedness: 6.43
+    subfields:
+    - subfield: Oceanography
+      top_pct: 1.7
+      journals: 294
+    - subfield: Soil Science
+      top_pct: 2.1
+      journals: 971
+    - subfield: Global and Planetary Change
+      top_pct: 17.5
+      journals: 302
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Bulletin of the American Meteorological Society:
+    openalex_id: S140302479
+    openalex_name: Bulletin of the American Meteorological Society
+    mean_citedness: 3.88
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 12.9
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 27.2
+      journals: 302
+    - subfield: Oceanography
+      top_pct: 5.4
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Climate Dynamics:
+    openalex_id: S93478396
+    openalex_name: Climate Dynamics
+    mean_citedness: 4.47
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 23.5
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 9.6
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 3.7
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Climatic Change:
+    openalex_id: S204799461
+    openalex_name: Climatic Change
+    mean_citedness: 6.99
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 14.2
+      journals: 302
+    - subfield: Economics and Econometrics
+      top_pct: 4.2
+      journals: 809
+    - subfield: Agronomy and Crop Science
+      top_pct: 3.3
+      journals: 150
+    top10: false
+    checked: '2026-12-03'
+  Communications Earth & Environment:
+    openalex_id: S4210221880
+    openalex_name: Communications Earth & Environment
+    mean_citedness: 11.89
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 3.3
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 0.7
+      journals: 271
+    - subfield: Geochemistry and Petrology
+      top_pct: 0.9
+      journals: 355
+    top10: true
+    checked: '2026-12-03'
+  'Deep Sea Research Part I: Oceanographic Research Papers':
+    openalex_id: S113880702
+    openalex_name: Deep Sea Research Part I Oceanographic Research Papers
+    mean_citedness: 2.49
+    subfields:
+    - subfield: Oceanography
+      top_pct: 11.6
+      journals: 294
+    - subfield: Atmospheric Science
+      top_pct: 23.2
+      journals: 271
+    - subfield: Environmental Chemistry
+      top_pct: 14.9
+      journals: 74
+    top10: false
+    checked: '2026-12-03'
+  Earth System Dynamics:
+    openalex_id: S163739988
+    openalex_name: Earth System Dynamics
+    mean_citedness: 9.44
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 7.0
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 1.1
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 1.0
+      journals: 294
+    top10: true
+    checked: '2026-12-03'
+  Earth's Future:
+    openalex_id: S2764782578
+    openalex_name: Earth s Future
+    mean_citedness: 9.88
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 6.6
+      journals: 302
+    - subfield: Water Science and Technology
+      top_pct: 1.1
+      journals: 798
+    - subfield: Earth-Surface Processes
+      top_pct: 0.0
+      journals: 170
+    top10: true
+    checked: '2026-12-03'
+  Environmental Research Communications:
+    openalex_id: S4210220720
+    openalex_name: Environmental Research Communications
+    mean_citedness: 4.15
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 25.2
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 10.3
+      journals: 271
+    - subfield: Economics and Econometrics
+      top_pct: 11.0
+      journals: 809
+    top10: false
+    checked: '2026-12-03'
+  Environmental Research Letters:
+    openalex_id: S139338987
+    openalex_name: Environmental Research Letters
+    mean_citedness: 6.52
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 16.9
+      journals: 302
+    - subfield: Economics and Econometrics
+      top_pct: 4.7
+      journals: 809
+    - subfield: Atmospheric Science
+      top_pct: 3.3
+      journals: 271
+    top10: false
+    checked: '2026-12-03'
+  Frontiers in Marine Science:
+    openalex_id: S2596539584
+    openalex_name: Frontiers in Marine Science
+    mean_citedness: 4.29
+    subfields:
+    - subfield: Oceanography
+      top_pct: 4.1
+      journals: 294
+    - subfield: Aquatic Science
+      top_pct: 3.4
+      journals: 386
+    - subfield: Ecology
+      top_pct: 4.8
+      journals: 561
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Geophysical Research Letters:
+    openalex_id: S36624081
+    openalex_name: Geophysical Research Letters
+    mean_citedness: 5.84
+    subfields:
+    - subfield: Space and Planetary Science
+      top_pct: 1.6
+      journals: 124
+    - subfield: Global and Planetary Change
+      top_pct: 19.5
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 4.4
+      journals: 271
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  International Journal of Climatology:
+    openalex_id: S32061424
+    openalex_name: International Journal of Climatology
+    mean_citedness: 3.59
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 28.5
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 14.8
+      journals: 271
+    - subfield: Water Science and Technology
+      top_pct: 10.2
+      journals: 798
+    top10: false
+    checked: '2026-12-03'
+  International Journal of Digital Earth:
+    openalex_id: S199162493
+    openalex_name: International Journal of Digital Earth
+    mean_citedness: 6.96
+    subfields:
+    - subfield: Computer Vision and Pattern Recognition
+      top_pct: 13.8
+      journals: 463
+    - subfield: Ecology
+      top_pct: 2.0
+      journals: 561
+    - subfield: Geography, Planning and Development
+      top_pct: 1.0
+      journals: 511
+    top10: false
+    checked: '2026-12-03'
+  Journal of Climate:
+    openalex_id: S80591372
+    openalex_name: Journal of Climate
+    mean_citedness: 4.64
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 22.5
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 8.1
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 3.4
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Journal of Climate Change Research:
+    openalex_id: S2764644427
+    openalex_name: Journal of Climate Change Research
+    mean_citedness: 0.9
+    subfields:
+    - subfield: Economics and Econometrics
+      top_pct: 36.8
+      journals: 809
+    - subfield: Global and Planetary Change
+      top_pct: 53.3
+      journals: 302
+    - subfield: Environmental Engineering
+      top_pct: 42.3
+      journals: 104
+    top10: false
+    checked: '2026-12-03'
+  Journal of Environmental Management:
+    openalex_id: S44455300
+    openalex_name: Journal of Environmental Management
+    mean_citedness: 11.53
+    subfields:
+    - subfield: Soil Science
+      top_pct: 0.7
+      journals: 971
+    - subfield: Waste Management and Disposal
+      top_pct: 1.2
+      journals: 245
+    - subfield: Water Science and Technology
+      top_pct: 0.9
+      journals: 798
+    top10: true
+    checked: '2026-12-03'
+  Journal of Geophysical Research:
+    openalex_id: S207178839
+    openalex_name: Journal of Geophysical Research Atmospheres
+    mean_citedness: 4.45
+    subfields:
+    - subfield: Space and Planetary Science
+      top_pct: 4.0
+      journals: 124
+    - subfield: Global and Planetary Change
+      top_pct: 23.8
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 9.6
+      journals: 271
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  'Journal of Geophysical Research: Atmospheres':
+    openalex_id: S207178839
+    openalex_name: Journal of Geophysical Research Atmospheres
+    mean_citedness: 4.45
+    subfields:
+    - subfield: Space and Planetary Science
+      top_pct: 4.0
+      journals: 124
+    - subfield: Global and Planetary Change
+      top_pct: 23.8
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 9.6
+      journals: 271
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  'Journal of Geophysical Research: Oceans':
+    openalex_id: S4210200322
+    openalex_name: Journal of Geophysical Research Oceans
+    mean_citedness: 3.91
+    subfields:
+    - subfield: Oceanography
+      top_pct: 5.1
+      journals: 294
+    - subfield: Atmospheric Science
+      top_pct: 12.2
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 26.8
+      journals: 302
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Journal of Hazard Literacy:
+    openalex_id: S5407050259
+    openalex_name: Journal of Hazard Literacy
+    mean_citedness: 0.0
+    subfields:
+    - subfield: Sociology and Political Science
+      top_pct: 100.0
+      journals: 791
+    - subfield: Education
+      top_pct: 100.0
+      journals: 2129
+    - subfield: Communication
+      top_pct: 100.0
+      journals: 1008
+    top10: false
+    checked: '2026-12-03'
+  Journal of the Atmospheric Sciences:
+    openalex_id: S131264402
+    openalex_name: Journal of the Atmospheric Sciences
+    mean_citedness: 3.28
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 17.0
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 7.5
+      journals: 294
+    - subfield: Global and Planetary Change
+      top_pct: 30.1
+      journals: 302
+    top10: false
+    checked: '2026-12-03'
+  Monthly Weather Review:
+    openalex_id: S90791864
+    openalex_name: Monthly Weather Review
+    mean_citedness: 3.35
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 15.9
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 30.1
+      journals: 302
+    - subfield: Oceanography
+      top_pct: 7.1
+      journals: 294
+    top10: false
+    checked: '2026-12-03'
+  Nature:
+    openalex_id: S137773608
+    openalex_name: Nature
+    mean_citedness: 21.46
+    subfields:
+    - subfield: Management of Technology and Innovation
+      top_pct: 0.4
+      journals: 540
+    - subfield: History and Philosophy of Science
+      top_pct: 0.0
+      journals: 595
+    - subfield: History
+      top_pct: 0.1
+      journals: 1321
+    top10: true
+    checked: '2026-12-03'
+  Nature Climate Change:
+    openalex_id: S183584863
+    openalex_name: Nature Climate Change
+    mean_citedness: 15.89
+    subfields:
+    - subfield: Economics and Econometrics
+      top_pct: 0.5
+      journals: 809
+    - subfield: Global and Planetary Change
+      top_pct: 1.3
+      journals: 302
+    - subfield: Sociology and Political Science
+      top_pct: 0.2
+      journals: 791
+    top10: true
+    checked: '2026-12-03'
+  Nature Communications:
+    openalex_id: S64187185
+    openalex_name: Nature Communications
+    mean_citedness: 20.69
+    subfields:
+    - subfield: Molecular Biology
+      top_pct: 1.1
+      journals: 732
+    - subfield: Materials Chemistry
+      top_pct: 0.9
+      journals: 428
+    - subfield: Genetics
+      top_pct: 0.4
+      journals: 501
+    top10: true
+    checked: '2026-12-03'
+  Nature Geoscience:
+    openalex_id: S48977010
+    openalex_name: Nature Geoscience
+    mean_citedness: 15.36
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 0.4
+      journals: 271
+    - subfield: Global and Planetary Change
+      top_pct: 1.3
+      journals: 302
+    - subfield: Geochemistry and Petrology
+      top_pct: 0.3
+      journals: 355
+    top10: true
+    checked: '2026-12-03'
+  Nature Reviews Earth & Environment:
+    openalex_id: S4210178125
+    openalex_name: Nature Reviews Earth & Environment
+    mean_citedness: 37.08
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 0.3
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 0.0
+      journals: 271
+    - subfield: Geochemistry and Petrology
+      top_pct: 0.0
+      journals: 355
+    top10: true
+    checked: '2026-12-03'
+  npj Climate and Atmospheric Science:
+    openalex_id: S4210224503
+    openalex_name: npj Climate and Atmospheric Science
+    mean_citedness: 11.91
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 3.0
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 0.7
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 0.7
+      journals: 294
+    top10: true
+    checked: '2026-12-03'
+  Ocean and Polar Research:
+    openalex_id: S177321501
+    openalex_name: Ocean and Polar Research
+    mean_citedness: 0.0
+    subfields:
+    - subfield: Oceanography
+      top_pct: 100.0
+      journals: 294
+    - subfield: Earth-Surface Processes
+      top_pct: 100.0
+      journals: 170
+    - subfield: Aquatic Science
+      top_pct: 100.0
+      journals: 386
+    top10: false
+    checked: '2026-12-03'
+  Ocean-Land-Atmosphere Research:
+    openalex_id: S4220650953
+    openalex_name: Ocean-Land-Atmosphere Research
+    mean_citedness: 6.11
+    subfields:
+    - subfield: Oceanography
+      top_pct: 2.0
+      journals: 294
+    - subfield: Global and Planetary Change
+      top_pct: 18.9
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 4.1
+      journals: 271
+    top10: true
+    checked: '2026-12-03'
+    override: false
+    override_note: '2026-12-03 관리자 결정: JCR 기준 상위 10%로 보기 어려움(OpenAlex 분야 분류 오차·신생 학술지)'
+  Proceedings of the National Academy of Sciences:
+    openalex_id: S125754415
+    openalex_name: Proceedings of the National Academy of Sciences
+    mean_citedness: 10.62
+    subfields:
+    - subfield: Genetics
+      top_pct: 2.4
+      journals: 501
+    - subfield: Molecular Biology
+      top_pct: 5.7
+      journals: 732
+    - subfield: Immunology
+      top_pct: 5.3
+      journals: 284
+    top10: true
+    checked: '2026-12-03'
+  Progress in Oceanography:
+    openalex_id: S9314624
+    openalex_name: Progress In Oceanography
+    mean_citedness: 4.52
+    subfields:
+    - subfield: Oceanography
+      top_pct: 3.7
+      journals: 294
+    - subfield: Aquatic Science
+      top_pct: 3.4
+      journals: 386
+    - subfield: Atmospheric Science
+      top_pct: 9.2
+      journals: 271
+    top10: true
+    checked: '2026-12-03'
+  Reviews of Geophysics:
+    openalex_id: S129102366
+    openalex_name: Reviews of Geophysics
+    mean_citedness: 32.7
+    subfields:
+    - subfield: Space and Planetary Science
+      top_pct: 0.8
+      journals: 124
+    - subfield: Astronomy and Astrophysics
+      top_pct: 0.5
+      journals: 551
+    - subfield: Geology
+      top_pct: 0.0
+      journals: 350
+    top10: true
+    checked: '2026-12-03'
+  Science:
+    openalex_id: S3880285
+    openalex_name: Science
+    mean_citedness: 22.19
+    subfields:
+    - subfield: Management of Technology and Innovation
+      top_pct: 0.2
+      journals: 540
+    - subfield: History and Philosophy of Science
+      top_pct: 0.0
+      journals: 595
+    - subfield: Political Science and International Relations
+      top_pct: 0.0
+      journals: 1557
+    top10: true
+    checked: '2026-12-03'
+  Science Advances:
+    openalex_id: S2737427234
+    openalex_name: Science Advances
+    mean_citedness: 16.57
+    subfields:
+    - subfield: Molecular Biology
+      top_pct: 2.3
+      journals: 732
+    - subfield: Cellular and Molecular Neuroscience
+      top_pct: 1.9
+      journals: 259
+    - subfield: Materials Chemistry
+      top_pct: 1.6
+      journals: 428
+    top10: true
+    checked: '2026-12-03'
+  Science Bulletin:
+    openalex_id: S4306542128
+    openalex_name: Science Bulletin
+    mean_citedness: 9.91
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 1.1
+      journals: 271
+    - subfield: Renewable Energy, Sustainability and the Environment
+      top_pct: 6.7
+      journals: 376
+    - subfield: Electrical and Electronic Engineering
+      top_pct: 3.1
+      journals: 1632
+    top10: true
+    checked: '2026-12-03'
+  Science of The Total Environment:
+    openalex_id: S86852077
+    openalex_name: The Science of The Total Environment
+    mean_citedness: 9.88
+    subfields:
+    - subfield: Health, Toxicology and Mutagenesis
+      top_pct: 4.3
+      journals: 211
+    - subfield: Pollution
+      top_pct: 2.3
+      journals: 217
+    - subfield: Soil Science
+      top_pct: 0.8
+      journals: 971
+    top10: true
+    checked: '2026-12-03'
+  Scientific Reports:
+    openalex_id: S196734849
+    openalex_name: Scientific Reports
+    mean_citedness: 6.63
+    subfields:
+    - subfield: Computer Vision and Pattern Recognition
+      top_pct: 15.1
+      journals: 463
+    - subfield: Molecular Biology
+      top_pct: 12.4
+      journals: 732
+    - subfield: Genetics
+      top_pct: 5.2
+      journals: 501
+    top10: false
+    checked: '2026-12-03'
+  'Tellus A: Dynamic Meteorology and Oceanography':
+    openalex_id: S31518353
+    openalex_name: Tellus A Dynamic Meteorology and Oceanography
+    mean_citedness: 2.0
+    subfields:
+    - subfield: Atmospheric Science
+      top_pct: 28.4
+      journals: 271
+    - subfield: Oceanography
+      top_pct: 15.0
+      journals: 294
+    - subfield: Global and Planetary Change
+      top_pct: 40.7
+      journals: 302
+    top10: false
+    checked: '2026-12-03'
+  Theoretical and Applied Climatology:
+    openalex_id: S202078656
+    openalex_name: Theoretical and Applied Climatology
+    mean_citedness: 4.02
+    subfields:
+    - subfield: Global and Planetary Change
+      top_pct: 26.5
+      journals: 302
+    - subfield: Atmospheric Science
+      top_pct: 11.4
+      journals: 271
+    - subfield: Water Science and Technology
+      top_pct: 9.0
+      journals: 798
+    top10: false
+    checked: '2026-12-03'

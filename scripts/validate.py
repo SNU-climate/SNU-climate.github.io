@@ -75,6 +75,19 @@ def check_data(R):
     if hidden:
         R.warn(f'publications: needs_review/hidden 으로 숨긴 항목 {hidden}건')
 
+    # 홈 커버 high impact 판정용 학술지 지표(scripts/fetch_journal_metrics.py)
+    jm = L.load_yaml('journal_metrics.yaml').get('journals') or {}
+    no_metric = sorted({p.get('journal') for p in pubs if p.get('journal') and p.get('journal') not in jm})
+    if no_metric:
+        R.warn(f'journal_metrics: 지표 없는 학술지 {len(no_metric)}종(커버 자동 판정 제외) — '
+               f'python scripts/fetch_journal_metrics.py 실행: {", ".join(no_metric[:5])}{" …" if len(no_metric) > 5 else ""}')
+    for p in raw:
+        if 'cover' in p and not isinstance(p['cover'], bool):
+            R.err(f"publications: {p.get('doi')} — cover 값은 true/false만 가능('{p['cover']}')")
+    for name, j in jm.items():
+        if 'override' in j and not isinstance(j['override'], bool):
+            R.err(f"journal_metrics: {name} — override 값은 true/false만 가능('{j['override']}')")
+
     for doi in D['pi'].get('selected_dois') or []:
         if doi.lower() not in seen:
             R.warn(f'pi.selected_dois: 논문 목록에 없음 {doi}')

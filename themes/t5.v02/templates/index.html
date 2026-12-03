@@ -3,23 +3,13 @@
 {% block pagehead %}{% endblock %}
 
 {% block content %}
-{# 커버 기사: 내용이 있는 최근 소식 8편을 좌우로 넘겨 본다(가장 최근 해와 전년도만, 날짜순).
-   ① 유튜브 영상이 있거나 논문 출판 소식인 뉴스 ② 해설 영상이 있는 논문(Watch & Read) ③ 8편이 안 되면 최근 논문으로 채운다.
-   같은 논문(DOI)은 한 번만. 항목: {k: 정렬용 날짜, news: 뉴스} 또는 {k, pub: 논문, video: 해설 영상} #}
-{% set top_year = news_items[0].year if news_items else 0 %}
-{% set ns = namespace(items=[], dois=[], pics=[], briefs=[]) %}
-{% for p in news_items if p.year >= top_year - 1 and (p.youtube or p.category == 'paper') %}
-  {% set ns.items = ns.items + [{'k': p.date|string, 'news': p}] %}
-  {% if p.doi %}{% set ns.dois = ns.dois + [p.doi|lower] %}{% endif %}
-{% endfor %}
-{% for v in videos if v.pub and v.pub.year >= top_year - 1 and (v.pub.doi or '')|lower not in ns.dois %}
-  {% set ns.items = ns.items + [{'k': (v.pub.date or v.pub.year)|string, 'pub': v.pub, 'video': v}] %}
-  {% set ns.dois = ns.dois + [(v.pub.doi or '')|lower] %}
-{% endfor %}
-{% for q in pubs if ns.items|length < 8 and q.year >= top_year - 1 and (q.doi or '')|lower not in ns.dois %}
-  {% set ns.items = ns.items + [{'k': (q.date or q.year)|string, 'pub': q}] %}
-{% endfor %}
-{% set covers = (ns.items|sort(attribute='k', reverse=True))[:8] %}
+{# 커버 기사 8편(좌우로 넘겨 본다). 고르는 규칙은 scripts/build.py의 pick_covers·cover_reason:
+   ① 최근 2년 뉴스 중 영상이 있거나 논문 출판 소식 ② 최근 2년 해설 영상이 있는 논문(Watch & Read)
+   ③ 전체 연도의 high impact 논문(상위 10% 학술지 + 1저자가 연구실 사람) 또는 논문에 cover: true를 쓴 것.
+   cover: false인 논문은 빠진다. 같은 DOI는 한 번만, 날짜 내림차순.
+   항목: {k: 정렬용 날짜, news: 뉴스} 또는 {k, pub: 논문, video: 해설 영상|None} #}
+{% set ns = namespace(pics=[], briefs=[]) %}
+{% set covers = home_covers %}
 {% set cover_slugs = covers|selectattr('news')|map(attribute='news')|map(attribute='slug')|list %}
 {# 커버에 쓴 영상(뉴스의 youtube, 논문 해설 영상)은 아래 Watch 줄에서 뺀다 #}
 {% set cover_vids = (covers|selectattr('news')|map(attribute='news')|map(attribute='youtube')|select|list) + (covers|selectattr('video')|map(attribute='video')|map(attribute='id')|list) %}

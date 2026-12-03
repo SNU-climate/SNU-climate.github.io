@@ -38,7 +38,7 @@ CACHE = L.ROOT / '.cache' / 'pubs'
 REPORT = L.ROOT / 'reports' / 'pubs_reconciliation.md'
 LIST_TTL = 86400            # 출처 목록 캐시 1일
 WORK_TTL = 30 * 86400       # DOI별 Crossref 캐시 30일
-MANUAL_FIELDS = ('corresponding', 'corr_authors', 'featured', 'image', 'links', 'hidden', 'note', 'url', 'source')
+MANUAL_FIELDS = ('corresponding', 'corr_authors', 'featured', 'cover', 'image', 'links', 'hidden', 'note', 'url', 'source')
 COUNT_RANGE = (250, 450)
 
 # ---------------------------------------------------------------- 제외·검토 규칙
@@ -603,10 +603,19 @@ def report_new(ctx):
     new.sort(key=L.pub_sort_key, reverse=True)
     vis = [p for p in new if not p.get('needs_review')]
     print(f'현재 yaml에 없는 후보 {len(new)}건 (표시 후보 {len(vis)}, 검토 필요 {len(new) - len(vis)}) — 파일은 쓰지 않음')
+    jm = L.load_yaml('journal_metrics.yaml').get('journals') or {}
+
+    def cover_hint(p):   # 홈 커버(high impact) 후보 여부: 학술지 판정 + 1저자(연구실 사람인지는 빌드 로그에서 최종 확인)
+        j = jm.get(p.get('journal'))
+        if not j:
+            return '커버: 학술지 지표 없음(추가하면 자동 확인)'
+        top = j['override'] if 'override' in j else j.get('top10')
+        first = (p.get('authors') or ['?'])[0]
+        return f'커버: 상위10% 학술지, 1저자 {first}이 연구실 사람이면 자동 포함' if top else '커버: 해당 없음'
     for p in new:
         tag = '검토' if p.get('needs_review') else '추가'
         print(f"[{tag}] {p.get('year')} | {p.get('doi') or '(DOI 없음)'} | {p.get('journal', '')[:40]} | "
-              f"{p.get('title', '')[:90]} | {','.join(p.get('sources', []))}"
+              f"{p.get('title', '')[:90]} | {','.join(p.get('sources', []))} | {cover_hint(p)}"
               + (f" | {p['review_reason']}" if p.get('review_reason') else ''))
     if new:
         print('추가하려면: python scripts/fetch_publications.py (전체 갱신) 또는 python scripts/add_publication.py <DOI>')

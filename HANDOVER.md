@@ -284,11 +284,26 @@ gh pr create --fill                  # 또는 GitHub 웹에서 Pull Request 열�
 | 주기 | 할 일 |
 |---|---|
 | 매주 월요일 | 리뷰·보낸 사진 확인 후 반영(4절) |
-| 매월 | `python scripts/fetch_publications.py --new`로 새 논문 후보 확인(파일은 안 바뀜), `python scripts/fetch_youtube.py`로 영상 갱신 |
+| 매월 | `python scripts/fetch_publications.py --new`로 새 논문 후보 확인(파일은 안 바뀜, 후보마다 홈 커버 대상 여부 표시), `python scripts/fetch_youtube.py`로 영상 갱신, `python scripts/fetch_journal_metrics.py`로 새 학술지 지표 확인 |
+| **매년 7월** | `python scripts/fetch_journal_metrics.py --all`로 학술지 지표 전체 재계산(JCR이 6월에 나옴). 자동 판정이 바뀐 학술지는 JCR로 확인하고 필요하면 `override`로 보정 |
 | 학기 초 | 입학·졸업 반영(`members:` ↔ `alumni:`), 구성원 사진·소개 확인 |
 | **매년 10월** | **학교 DNS "홈페이지 운영신청" 연장**(유효기간 1년, 2026-11 신청). 놓치면 도메인이 끊깁니다 |
 
 DNS 운영신청은 학외 서버(GitHub Pages)라 **직원만** 제출할 수 있습니다. 학부 행정실에 대리 신청을 부탁하거나 ITSC(02-880-8282, itsc@snu.ac.kr)에 문의합니다.
+
+### 8-1. 홈 커버 스토리(2026-12-03~)
+홈의 커버 기사 8편은 `scripts/build.py`의 `pick_covers`가 고른다. 후보는 ① 최근 2년 뉴스 중 영상이 있거나 논문 출판 소식 ② 최근 2년 해설 영상이 있는 논문 ③ **high impact 논문**(전체 연도)이고, 날짜 내림차순 앞 8편이 보인다. 빌드 로그의 `[cover]` 줄에 항목마다 들어간 이유가 찍힌다.
+- **high impact 자동 판정**: 학술지가 상위 10%(`data/journal_metrics.yaml`의 `top10`) **그리고** 1저자가 연구실 사람(교수·구성원·졸업생, `pub_name` 기준).
+- 학술지 지표는 JIF 대신 OpenAlex `2yr_mean_citedness`로, 학술지의 주 분야 안에서 상위 10%인지 본다(`scripts/fetch_journal_metrics.py`). 새 학술지 논문을 `add_publication.py`로 넣으면 그 학술지 지표를 자동으로 받는다.
+- **수동 지정은 두 곳뿐**(자동 스크립트는 이 값을 바꾸지 않는다):
+
+| 바꾸려는 것 | 적는 곳 | 값 |
+|---|---|---|
+| 이 **논문** 하나를 커버에 넣기/빼기 | `data/publications.yaml`의 그 논문 | `cover: true` / `cover: false` (자동 판정보다 항상 우선) |
+| 이 **학술지**를 상위 10%로 보기/안 보기 | `data/journal_metrics.yaml`의 그 학술지 | `override: true` / `override: false` (+ `override_note`에 이유) |
+
+- 2026-12-03 관리자 결정으로 GRL, JGR 3종, Biogeosciences, Frontiers in Marine Science, Atmospheric Research, Ocean-Land-Atmosphere Research, AI for the Earth Systems는 `override: false`(OpenAlex 분야 분류 오차·신생 학술지).
+- **OpenAlex API 키**: `~/.config/csl_homepage/openalex_api_key`(또는 환경변수 `OPENALEX_API_KEY`)에 각자 둔다. **저장소에 넣지 않는다.** 키가 없으면 무료 공용 한도라 전체 재계산이 중간에 막힐 수 있다. 키는 https://openalex.org/settings/api 에서 무료로 받는다.
 
 ## 9. 계정과 권한 — 인수할 때 받을 것
 

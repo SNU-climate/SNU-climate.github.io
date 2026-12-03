@@ -2,10 +2,12 @@
 import datetime as dt
 import html
 import json
+import os
 import re
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 import sitelib as L
 
@@ -16,12 +18,25 @@ PUB_HEADER = (
     '# 새 논문은 `python scripts/add_publication.py <DOI>`로 추가한다.\n'
     '# 수동 필드: corresponding(교신저자 여부), featured(주요 논문), image(static/ 기준 그림), links{pdf,data,code},\n'
     '#           corr_authors(* 표시할 교신저자, authors와 같은 표기), note, source(backup 등 출처),\n'
-    '#           needs_review(true면 화면에서 숨김), hidden(true면 숨김)\n'
+    '#           needs_review(true면 화면에서 숨김), hidden(true면 숨김),\n'
+    '#           cover(true면 홈 커버 기사에 넣고 false면 뺀다. 없으면 high impact 자동 판정, journal_metrics.yaml 참고)\n'
 )
 KEEP_TAGS = re.compile(r'</?(sub|sup|i|em)>', re.I)
 
 
+def openalex_key():
+    """OpenAlex API 키. 환경변수 OPENALEX_API_KEY 또는 ~/.config/csl_homepage/openalex_api_key(저장소 밖, 공개 금지).
+    없어도 동작하지만 무료 공용 한도를 나눠 쓰고 cursor 페이지 넘기기를 못 한다."""
+    k = os.environ.get('OPENALEX_API_KEY', '').strip()
+    if not k:
+        f = Path.home() / '.config' / 'csl_homepage' / 'openalex_api_key'
+        k = f.read_text().strip() if f.exists() else ''
+    return k
+
+
 def http_json(url, retries=3):
+    if 'api.openalex.org' in url and 'api_key=' not in url and openalex_key():
+        url += ('&' if '?' in url else '?') + 'api_key=' + urllib.parse.quote(openalex_key())
     for i in range(retries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})

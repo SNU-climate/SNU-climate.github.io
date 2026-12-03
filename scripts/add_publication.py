@@ -45,6 +45,15 @@ def main():
     if added:
         P.save_pubs(meta, pubs)
     print(f'추가 {added}건, 실패 {failed}건, 전체 {len(pubs)}건')
+    if added:   # 새 학술지면 지표를 받아 홈 커버(high impact) 판정에 반영한다. 실패해도 추가는 유지.
+        import subprocess
+        here = P.L.ROOT / 'scripts' / 'fetch_journal_metrics.py'
+        r = subprocess.run([sys.executable, str(here), '--new'], capture_output=True, text=True)
+        tail = [ln for ln in (r.stdout or '').splitlines() if ln.startswith(('[', '저장', '새로'))]
+        print('\n'.join(tail[-5:]) or '학술지 지표 확인 완료')
+        if r.returncode:
+            print('[warn] 학술지 지표를 받지 못했습니다. 나중에 python scripts/fetch_journal_metrics.py 를 실행하세요.',
+                  file=sys.stderr)
     sys.exit(1 if failed else 0)
 
 

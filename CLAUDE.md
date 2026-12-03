@@ -37,6 +37,8 @@ python scripts/add_publication.py <DOI> [--corresponding] [--featured]
 - DOI가 없으면 `data/publications.yaml`에 직접 넣는다: `title, authors["Family, I.-I."], journal, year, date, volume, issue, pages, type: article`.
 - 논문 그림을 넣으려면 `static/research/<파일>`에 두고 해당 항목에 `image: research/<파일>`을 쓴다.
 - 정기 점검: `python scripts/fetch_publications.py --new`로 ORCID·OpenAlex·Crossref에 새로 잡힌 논문 후보를 확인한다(파일은 안 바뀜). 후보는 학생/교수님 확인 후 `add_publication.py`로 추가한다.
+- **홈 커버 기사(high impact)**: 상위 10% 학술지 + 1저자가 연구실 사람인 논문은 자동으로 커버 후보가 된다(`HANDOVER.md` 8-1절). `add_publication.py`가 새 학술지 지표도 받는다.
+  "이 논문 커버에 넣어줘/빼줘" → 그 논문에 `cover: true` / `cover: false`. "이 학술지는 high impact로 보지 마" → `data/journal_metrics.yaml`의 그 학술지에 `override: false`와 `override_note`. 다른 곳은 고치지 않는다. 빌드 로그 `[cover]` 줄로 결과를 확인한다.
 
 ### 2) 논문 출판 뉴스(그림·소개·영상)
 ```bash

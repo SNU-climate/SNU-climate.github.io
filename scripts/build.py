@@ -91,6 +91,64 @@ def group_years(items):
     return out
 
 
+# ---------------------------------------------------------------- 홈 커버 스토리
+COVER_N = 8
+
+
+def cover_reason(p, journal_metrics, is_lab):
+    """논문을 커버에 넣는 이유(없으면 None). 순서: ① 논문의 cover: true/false(수동) ② 자동 판정.
+    자동 = 학술지가 상위 10%(journal_metrics.yaml의 override 우선, 없으면 top10) + 1저자가 연구실 사람(교수·구성원·졸업생)."""
+    if 'cover' in p:
+        return '수동(cover: true)' if p['cover'] else None
+    j = journal_metrics.get(p.get('journal'))
+    if not j:
+        return None
+    top = j['override'] if 'override' in j else j.get('top10')
+    first = (p.get('authors') or [None])[0]
+    if top and first and is_lab(first, p):
+        how = '학술지 override' if 'override' in j else '상위10% 학술지'
+        return f'자동({how} · 1저자 {first})'
+    return None
+
+
+def pick_covers(pubs, news_items, videos, journal_metrics, is_lab):
+    """홈 커버 기사 8편. 후보: ① 최근 2년 뉴스 중 영상이 있거나 논문 출판 소식 ② 최근 2년 해설 영상이 있는 논문
+    ③ 전체 연도에서 cover_reason이 있는 논문(high impact 1저자 또는 수동 지정). 같은 DOI는 한 번만,
+    cover: false인 논문은 ①②로도 오르지 않는다. 날짜 내림차순 앞 8편.
+    항목: {k: 정렬용 날짜, news: 뉴스} 또는 {k, pub: 논문, video: 해설 영상|None, why: 이유}"""
+    blocked = {str(p['doi']).lower() for p in pubs if p.get('doi') and p.get('cover') is False}
+    top_year = news_items[0]['year'] if news_items else 0
+    items, dois = [], set()
+    for p in news_items:
+        d = str(p.get('doi') or '').lower()
+        if p['year'] >= top_year - 1 and (p.get('youtube') or p.get('category') == 'paper') and d not in blocked:
+            items.append({'k': str(p.get('date')), 'news': p})
+            if d:
+                dois.add(d)
+    for v in videos:
+        q = v.get('pub')
+        d = str((q or {}).get('doi') or '').lower()
+        if q and q['year'] >= top_year - 1 and d not in dois and d not in blocked:
+            items.append({'k': str(q.get('date') or q['year']), 'pub': q, 'video': v, 'why': '해설 영상'})
+            dois.add(d)
+    vid_by_doi = {str(v['pub'].get('doi') or '').lower(): v for v in videos if v.get('pub')}
+    for q in pubs:
+        d = str(q.get('doi') or '').lower()
+        why = cover_reason(q, journal_metrics, is_lab)
+        if why and d not in dois:
+            items.append({'k': str(q.get('date') or q['year']), 'pub': q, 'video': vid_by_doi.get(d), 'why': why})
+            dois.add(d)
+    items.sort(key=lambda it: it['k'], reverse=True)
+    out = items[:COVER_N]
+    for it in out:
+        if 'news' in it:
+            print(f"  [cover] {it['k']} 뉴스 — {strip_tags(it['news']['title'].get('ko') if isinstance(it['news']['title'], dict) else it['news']['title'])[:60]}")
+        else:
+            q = it['pub']
+            print(f"  [cover] {it['k']} 논문 {q.get('journal')} — {strip_tags(q.get('title'))[:50]} — {it['why']}")
+    return out
+
+
 # ---------------------------------------------------------------- 파생 데이터(언어 공통)
 def derive(data):
     site, pi, members = data['site'], data['pi'], data['members']
@@ -164,6 +222,9 @@ def derive(data):
     albums = [p for p in news if p.get('album')]
 
     hl = {L.name_key(n) for n in site.get('highlight_names') or []}     # 교수: 이니셜 접두 매칭 허용('Kug, J.')
+    home_covers = pick_covers(pubs, news_items, videos, journal_metrics=L.load_yaml('journal_metrics.yaml').get('journals') or {},
+                              is_lab=lambda name, p: L.same_person(L.name_key(name), hl)
+                              or any(r['key'] == L.name_key(name) and rule_ok(r, p) for r in member_rules))
 
     years = sorted({p['year'] for p in pubs})
     per_year = [(y, sum(1 for p in pubs if p['year'] == y)) for y in years]
@@ -187,7 +248,7 @@ def derive(data):
         'videos': videos, 'channel': vids_cfg.get('channel') or {},
         'research': research, 'member_groups': member_groups, 'members_all': mlist, 'alumni': alumni,
         'people_pages': people_pages,
-        'highlight_keys': hl, 'member_rules': member_rules, 'rule_ok': rule_ok,
+        'highlight_keys': hl, 'member_rules': member_rules, 'rule_ok': rule_ok, 'home_covers': home_covers,
         'stats': {
             'pubs': len(pubs), 'first_year': years[0] if years else None, 'last_year': years[-1] if years else None,
             'per_year': per_year, 'top_journals': top_journals, 'journals': len(journals),
