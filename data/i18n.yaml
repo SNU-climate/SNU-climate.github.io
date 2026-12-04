@@ -100,11 +100,14 @@ people:
     ms: {en: "M.S. Students", ko: "석사과정"}
     undergrad: {en: "Undergraduate Interns", ko: "학부연구생"}
     staff: {en: "Staff", ko: "행정직원"}
+  alumni_section:                       # 졸업생 페이지 큰제목 두 개(아래 alumni_group은 그 안의 작은 제목)
+    graduate: {en: "Graduate Alumni", ko: "학위 졸업생"}
+    former: {en: "Former Researchers", ko: "역대 연구원"}
   alumni_group:
     phd: {en: "Ph.D. Graduates", ko: "박사 졸업"}
     ms: {en: "M.S. Graduates", ko: "석사 졸업"}
-    postdoc: {en: "Former Postdoctoral Researchers", ko: "박사후연구원"}
-    researcher: {en: "Former Researchers", ko: "연구원"}
+    postdoc: {en: "Postdoctoral Researchers", ko: "박사후연구원"}
+    researcher: {en: "Researchers", ko: "연구원"}
     other: {en: "Others", ko: "기타"}
 
 pubs:

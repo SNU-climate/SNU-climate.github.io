@@ -217,18 +217,24 @@
 
 {# 졸업생 페이지 본문 #}
 {% macro alumni_page() %}
-{# 졸업생을 학위·직책별(박사 졸업 → 석사 졸업 → 박사후연구원 → 연구원)로 나눠 보여 준다. 각 묶음 안은 연도 최신순 #}
-{% set _G = [('phd', 'Ph.D.'), ('ms', 'M.S.'), ('postdoc', 'Postdoc'), ('researcher', 'Researcher')] %}
-{% set known = _G|map(attribute=1)|list %}
+{# 졸업생을 큰제목 두 개로 나눈다: 학위 졸업생(박사 → 석사), 역대 연구원(박사후연구원 → 연구원 → 기타). 각 묶음 안은 연도 최신순 #}
+{% set _S = [('graduate', [('phd', 'Ph.D.'), ('ms', 'M.S.')]), ('former', [('postdoc', 'Postdoc'), ('researcher', 'Researcher'), ('other', None)])] %}
+{% set known = ['Ph.D.', 'M.S.', 'Postdoc', 'Researcher'] %}
 <div class="wrap">
   {{ people_tabs('people-alumni') }}
   {% if alumni %}
   <section class="team">
-    {% for gk, deg in _G + [('other', None)] %}
+    {% for sk, groups in _S %}
+    {% set ns = namespace(n=0) %}
+    {% for gk, deg in groups %}{% set ns.n = ns.n + (alumni|selectattr('degree', 'equalto', deg)|list if deg else alumni|rejectattr('degree', 'in', known)|list)|length %}{% endfor %}
+    {% if ns.n %}
+    <div class="alumni-section" id="alumni-{{ sk }}">
+    <h2 class="alumni-sec-h">{{ t('people.alumni_section.' ~ sk) }} <span>{{ ns.n }}</span></h2>
+    {% for gk, deg in groups %}
     {% set ms = alumni|selectattr('degree', 'equalto', deg)|list if deg else alumni|rejectattr('degree', 'in', known)|list %}
     {% if ms %}
     <div class="team-group" id="alumni-{{ gk }}">
-      <h2 class="team-role">{{ t('people.alumni_group.' ~ gk) }} <span>{{ ms|length }}</span></h2>
+      <h3 class="team-role">{{ t('people.alumni_group.' ~ gk) }} <span>{{ ms|length }}</span></h3>
       <div class="alumni-grid">
         {% for a in ms %}{% set u = member_url(a) %}
         <article class="alum">
@@ -241,6 +247,9 @@
         </article>
         {% endfor %}
       </div>
+    </div>
+    {% endif %}
+    {% endfor %}
     </div>
     {% endif %}
     {% endfor %}
