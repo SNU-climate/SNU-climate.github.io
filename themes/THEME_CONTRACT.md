@@ -59,7 +59,7 @@ bash -lc "module load anaconda3/2023.03 && cd /data5/CSL_homepage/first_draft &&
 |---|---|---|
 | 추가 페이지 | `theme.yaml`의 `extra_pages: [about, gallery]` + 같은 이름 템플릿 | 공통 8페이지 외 페이지. EN/KO 둘 다 만든다 |
 | Gallery | `gallery.html` 템플릿 | `albums`(뉴스 중 `album: true`) 목록. 이 템플릿이 있으면 `news`와 `latest()`에서 앨범 글이 빠진다(`news_all`은 전체) |
-| 구성원 상세 | `member.html` 템플릿 | `people/<id>.html`(id 있는 구성원·졸업생). 컨텍스트 `person`(+ `pubs` 자동 연결, `alumnus`). `member_url(m)`은 템플릿이 없으면 `''` |
+| 구성원 상세 | `member.html` 템플릿 | `people/<id>.html`(id 있는 구성원·졸업생). 컨텍스트 `person`(+ `pubs` 자동 연결, `alumnus`). `member_url(m)`은 템플릿이 없으면 `''`. 졸업생의 `member_id`(현 구성원 id)는 그 구성원 페이지로 연결 |
 | 연구 주제 상세 | `research_topic.html` 템플릿 | `research/<key>.html`. 컨텍스트 `topic`. `topic_url(r)`은 템플릿이 없으면 `research.html#key` |
 
 추가 데이터: 구성원 `id, position, homepage, interests{en:[...]}, education, career, awards`, 졸업생 `id, photo, degree, year, current`,

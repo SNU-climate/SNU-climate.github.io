@@ -136,6 +136,10 @@ def check_data(R):
                 if m['id'] in ids:
                     R.err(f"{tag} — id '{m['id']}' 중복")
                 ids.add(m['id'])
+    member_ids = {m.get('id') for m in D['members'].get('members') or [] if m.get('id')}
+    for a in D['members'].get('alumni') or []:   # 졸업 후 연구실에 남은 사람: 현 구성원 페이지로 연결
+        if a.get('member_id') and a['member_id'] not in member_ids:
+            R.err(f"alumni: {(a.get('name') or {}).get('en', '?')} — member_id '{a['member_id']}' 인 현 구성원이 없음")
     if D['pi'].get('photo') and not (L.STATIC / D['pi']['photo']).exists():
         R.err(f"pi: 사진 없음 static/{D['pi']['photo']}")
 

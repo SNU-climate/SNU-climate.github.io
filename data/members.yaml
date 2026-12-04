@@ -365,6 +365,14 @@ members:
 
 alumni:
   # 원본 alumni 목록(1~3쪽) 순서. degree·year·current는 원본 근거가 있는 것만(빌드 때 year 내림차순 정렬).
+  # 졸업 후 연구실에 남은 사람은 members:에 두고 여기에는 member_id(현 구성원 id)로만 싣는다. 개인 페이지는 구성원 페이지 하나.
+  - member_id: danbi-lee
+    name: {en: "Danbi Lee", ko: "이단비"}
+    degree: "Ph.D."
+    year: 2026
+    current: {en: "Postdoctoral Researcher, Seoul National University (this lab)", ko: "서울대학교 박사후연구원(본 연구실)"}
+    photo: members/danbi-lee.jpg
+
   - id: minseo-cho
     name: {en: "Minseo Cho", ko: "조민서"}
     degree: "Researcher"

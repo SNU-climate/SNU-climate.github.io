@@ -74,6 +74,7 @@ python scripts/new_news.py --slug <영문-짧은-이름> --category paper --doi 
 - 사진: `static/members/<id>.jpg`(정사각형, 600px, JPEG 85) → `photo: members/<id>.jpg`.
 - `pub_name: "Family, I.-I."`를 넣으면 논문·발표 목록에서 이름이 굵게 표시되고, 개인 페이지에 참여 논문이 자동으로 붙는다.
 - 졸업하면 `members:`에서 빼고 `alumni:`로 옮긴다(`id, name, degree, year, current, photo` + 개인 페이지 항목 유지 가능, email은 뺀다).
+  졸업 후 연구실에 남으면(예: 박사 졸업 후 박사후연구원) `members:`는 그대로 두고 `alumni:`에 `member_id: <구성원 id>, name, degree, year, current, photo`만 넣는다(`id`·`pub_name`은 넣지 않는다). 졸업생 명단의 이름은 구성원 개인 페이지로 연결된다.
 
 ### 5) 유튜브 영상
 - `python scripts/fetch_youtube.py` → 채널의 최신 영상과 썸네일이 `data/videos.yaml`, `static/videos/`에 반영된다.

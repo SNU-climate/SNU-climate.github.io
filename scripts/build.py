@@ -281,11 +281,13 @@ def make_ctx(D, theme_meta, lang, page, depth, post=None, person=None, topic=Non
         return f"{root}{lang_prefix(lg or lang)}news/{p['slug']}.html"
 
     def member_url(m, lg=None):
-        """구성원 상세 페이지(테마에 member.html이 있고 id가 있을 때). 없으면 ''."""
+        """구성원 상세 페이지(테마에 member.html이 있고 id가 있을 때). 없으면 ''.
+        졸업생 항목의 member_id는 현 구성원의 페이지를 가리킨다(졸업 후 연구실에 남은 사람: 페이지는 하나만)."""
         if m.get('is_pi') or m is D['pi']:
             m = D['pi_person'] if theme_meta.get('pi_page') else {}
-        if 'member.html' in tpl and m.get('id'):
-            return f"{root}{lang_prefix(lg or lang)}people/{m['id']}.html"
+        pid = m.get('id') or m.get('member_id')
+        if 'member.html' in tpl and pid:
+            return f"{root}{lang_prefix(lg or lang)}people/{pid}.html"
         return ''
 
     def topic_url(r, lg=None):
