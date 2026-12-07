@@ -83,7 +83,7 @@ members:
     photo: members/jongsoo-shin.jpg
     pub_name: "Shin, J."
     email: "jongsooshin5@gmail.com"
-    homepage: "https://jongsooshin5.github.io/homepage/"   # 기본 정보 출처(본인 홈페이지 about.html, 2026-11-10 확인)
+    homepage: "https://jongsooshin5.github.io/"   # 2026-12-04 본인 요청으로 주소 변경(기본 정보 출처: 옛 주소 …/homepage/ about.html, 2026-11-10 확인)
     interests:
       en: ["Climate system reversibility and hysteresis", "Earth system modeling and development", "Net-zero and extreme event projection"]
       ko: ["기후시스템의 가역성과 이력현상", "지구시스템 모델 개발", "탄소중립과 극한현상 전망"]
